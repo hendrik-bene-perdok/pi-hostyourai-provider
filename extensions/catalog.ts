@@ -1,6 +1,7 @@
 import type { Model } from "@earendil-works/pi-ai";
 
 const PROVIDER_ID = "hostyourai";
+const BASE_URL = "https://hostyourai.com/api/v1";
 const DEFAULT_CONTEXT_WINDOW = 128_000;
 const MAX_CONTEXT_WINDOW = 2_000_000;
 const DEFAULT_MAX_TOKENS = 8_192;
@@ -92,6 +93,7 @@ function toPiModel(model: HostYourAIModel, eurToUsdRate: number): HostYourAIMode
     name: sanitizeLabel(model.display_name, model.id),
     api: "openai-completions",
     provider: PROVIDER_ID,
+    baseUrl: BASE_URL,
     reasoning: false,
     input: supportsImages ? ["text", "image"] : ["text"],
     contextWindow,
